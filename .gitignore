@@ -1,0 +1,16 @@
+# Dataset
+Reviews.csv
+
+# Zip
+archive.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# VSCode
+.vscode/

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>AI Sentiment Analysis Platform</title>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+```
+
+</head>
+
+<body>
+
+```
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-left">
+
+            <h1>
+                🤖 AI Sentiment Analysis Platform
+            </h1>
+
+            <p>
+                Product Review Classification using
+                Artificial Neural Networks (ANN)
+                and TF-IDF Feature Extraction
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+
+            <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                alt="AI Logo"
+            >
+
+            <div class="live-clock">
+
+                <span>System Time</span>
+
+                <div id="clock"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- KPI -->
+
+<section class="kpi-section">
+
+    <div class="kpi-card">
+
+        <h3>Accuracy</h3>
+
+        <h2
+            class="counter"
+            data-target="88.67"
+            data-type="percent"
+        >
+            0%
+        </h2>
+
+    </div>
+
+    <div class="kpi-card">
+
+        <h3>Dataset</h3>
+
+        <h2
+            class="counter"
+            data-target="350000"
+        >
+            0
+        </h2>
+
+    </div>
+
+    <div class="kpi-card">
+
+        <h3>Features</h3>
+
+        <h2
+            class="counter"
+            data-target="2000"
+        >
+            0
+        </h2>
+
+    </div>
+
+    <div class="kpi-card">
+
+        <h3>Classes</h3>
+
+        <h2
+            class="counter"
+            data-target="3"
+        >
+            0
+        </h2>
+
+    </div>
+
+</section>
+
+<!-- MAIN GRID -->
+
+<section class="main-grid">
+
+    <!-- LEFT -->
+
+    <div class="left-panel">
+
+        <div class="card">
+
+            <h2>Model Information</h2>
+
+            <div class="info-item">
+                <span>Algorithm</span>
+                <strong>{{ model_info.algorithm }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Training Samples</span>
+                <strong>{{ model_info.dataset_size }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Features</span>
+                <strong>{{ model_info.features }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Accuracy</span>
+                <strong>{{ model_info.accuracy }}</strong>
+            </div>
+
+        </div>
+        <div class="card">
+
+            <h2>Project Overview</h2>
+
+            <div class="overview-grid">
+
+                <div class="overview-box">
+
+                    <h3>📥 Input</h3>
+
+                    <p>
+                        Amazon Product Reviews
+                    </p>
+
+                </div>
+
+                <div class="overview-box">
+
+                    <h3>⚙ Processing</h3>
+
+                    <p>
+                        TF-IDF Vectorization
+                    </p>
+
+                </div>
+
+                <div class="overview-box">
+
+                    <h3>🧠 Model</h3>
+
+                    <p>
+                        Artificial Neural Network
+                    </p>
+
+                </div>
+
+                <div class="overview-box">
+
+                    <h3>📊 Output</h3>
+
+                    <p>
+                        Positive / Neutral / Negative
+                    </p>
+
+                </div>
+
+            </div>
+
+</div>
+
+        <div class="card">
+
+            <h2>AI Pipeline</h2>
+
+                <div class="architecture">
+
+                    <div class="layer input-layer">
+
+                        <h3>Input Layer</h3>
+
+                        <p>2000 Features</p>
+
+                    </div>
+
+                    <div class="arrow">
+                        ↓
+                    </div>
+
+                    <div class="layer hidden-layer">
+
+                        <h3>Hidden Layer 1</h3>
+
+                        <p>64 Neurons</p>
+
+                        <small>ReLU</small>
+
+                    </div>
+
+                    <div class="arrow">
+                        ↓
+                    </div>
+
+                    <div class="layer hidden-layer">
+
+                        <h3>Hidden Layer 2</h3>
+
+                        <p>32 Neurons</p>
+
+                        <small>ReLU</small>
+
+                    </div>
+
+                    <div class="arrow">
+                        ↓
+                    </div>
+
+                    <div class="layer output-layer">
+
+                        <h3>Output Layer</h3>
+
+                        <p>3 Classes</p>
+
+                        <small>Softmax</small>
+
+                    </div>
+
+                </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Dataset Distribution</h2>
+
+                <canvas id="datasetChart"></canvas>
+
+        </div>
+        <div class="card">
+
+            <h2>Model Insights</h2>
+
+            <div class="insight-item">
+
+                <span>Training Epochs</span>
+
+                <strong>
+                    {{ metrics.epochs }}
+                </strong>
+
+            </div>
+
+            <div class="insight-item">
+
+                <span>Optimizer</span>
+
+                <strong>
+                    {{ metrics.optimizer }}
+                </strong>
+
+            </div>
+
+            <div class="insight-item">
+
+                <span>Loss Function</span>
+
+                <strong>
+                    {{ metrics.loss }}
+                </strong>
+
+            </div>
+
+            <div class="insight-item">
+
+                <span>Best Class</span>
+
+                <strong class="green">
+
+                    {{ metrics.best_class }}
+
+                </strong>
+
+            </div>
+
+            <div class="insight-item">
+
+                <span>Hardest Class</span>
+
+                <strong class="yellow">
+
+                    {{ metrics.hardest_class }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right-panel">
+
+        <div class="card">
+
+            <h2>Analyze Review</h2>
+
+            <form method="POST">
+
+                <textarea
+                    name="review"
+                    rows="8"
+                    placeholder="Enter product review..."
+                >{{ review_text }}</textarea>
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Analyze Sentiment
+                </button>
+
+            </form>
+
+        </div>
+
+        {% if sentiment %}
+
+        <div class="card">
+
+            <h2>Prediction Result</h2>
+
+            <div
+                class="result-box {{ sentiment_color }}"
+            >
+
+                <h1>{{ sentiment }}</h1>
+
+                <p>
+                    Confidence:
+                    {{ confidence }}%
+                </p>
+
+                <small>
+                    {{ confidence_level }}
+                    Confidence
+                </small>
+
+            </div>
+
+            <div class="probabilities">
+
+                <div class="prob-item">
+
+                    <label>Positive</label>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar positive-bar"
+                            style="width: {{ positive_prob }}%;"
+                        ></div>
+
+                    </div>
+
+                    <span>{{ positive_prob }}%</span>
+
+                </div>
+
+                <div class="prob-item">
+
+                    <label>Neutral</label>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar neutral-bar"
+                            style="width: {{ neutral_prob }}%;"
+                        ></div>
+
+                    </div>
+
+                    <span>{{ neutral_prob }}%</span>
+
+                </div>
+
+                <div class="prob-item">
+
+                    <label>Negative</label>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar negative-bar"
+                            style="width: {{ negative_prob }}%;"
+                        ></div>
+
+                    </div>
+
+                    <span>{{ negative_prob }}%</span>
+
+                </div>
+
+            </div>
+            <div class="prediction-chart-container">
+
+                <h3>Prediction Distribution</h3>
+
+                <canvas id="predictionPieChart"></canvas>
+
+            </div>
+
+            <div class="prediction-chart-container">
+
+                <h3>
+                    Prediction Probability Distribution
+                </h3>
+
+                <canvas id="predictionBarChart"></canvas>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="card empty-state">
+
+            <div class="empty-icon">
+
+                🤖
+
+            </div>
+
+            <h2>
+
+                Ready for Analysis
+
+            </h2>
+
+            <p>
+
+                Enter a product review and
+                let the AI classify its sentiment.
+
+            </p>
+
+            <ul>
+
+                <li>Positive Sentiment</li>
+
+                <li>Neutral Sentiment</li>
+
+                <li>Negative Sentiment</li>
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+        <div class="card">
+
+            <h2>Model Performance</h2>
+
+            <canvas id="performanceChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="history-section">
+
+    <div class="card">
+
+        <h2>Recent Analysis History</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Review</th>
+                    <th>Sentiment</th>
+                    <th>Confidence</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+
+                    <td>{{ item.review }}</td>
+
+                    <td>
+
+                        <span
+                            class="badge {{ item.sentiment.lower() }}"
+                        >
+                            {{ item.sentiment }}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        {{ item.confidence }}%
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<footer>
+
+    AI Sentiment Analysis Platform
+    • Amazon Reviews Dataset
+    • ANN + TF-IDF
+    • Flask Dashboard
+
+</footer>
+    <div id="loadingOverlay">
+
+        <div class="loader-box">
+
+            <div class="loader"></div>
+
+            <h2>
+                AI is analyzing...
+            </h2>
+
+            <p>
+                Running TF-IDF Vectorization
+                and ANN Prediction
+            </p>
+
+        </div>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const datasetChart =
+        document.getElementById("datasetChart");
+
+    new Chart(datasetChart, {
+
+        type: "pie",
+
+        data: {
+
+            labels: [
+                "Positive",
+                "Negative",
+                "Neutral"
+            ],
+
+            datasets: [{
+
+                data: [
+
+                    {{ dataset_stats.positive }},
+                    {{ dataset_stats.negative }},
+                    {{ dataset_stats.neutral }}
+
+                ],
+
+                backgroundColor: [
+
+                    "#22c55e",
+                    "#ef4444",
+                    "#eab308"
+
+                ]
+
+            }]
+
+        }
+
+    });
+
+    const performanceChart =
+        document.getElementById("performanceChart");
+
+    new Chart(performanceChart, {
+
+        type: "bar",
+
+        data: {
+
+            labels: [
+
+                "Negative",
+                "Neutral",
+                "Positive"
+
+            ],
+
+            datasets: [{
+
+                label: "F1 Score",
+
+                data: [
+
+                    {{ metrics.negative_f1 }},
+                    {{ metrics.neutral_f1 }},
+                    {{ metrics.positive_f1 }}
+
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+                    max: 1
+
+                }
+
+            }
+
+        }
+
+    });
+
+    {% if sentiment %}
+
+    const predictionPieChart =
+    document.getElementById("predictionPieChart");
+
+    new Chart(predictionPieChart, {
+
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Positive",
+            "Neutral",
+            "Negative"
+        ],
+
+        datasets: [{
+
+            data: [
+
+                {{ positive_prob }},
+                {{ neutral_prob }},
+                {{ negative_prob }}
+
+            ],
+
+            backgroundColor: [
+
+                "#22c55e",
+                "#eab308",
+                "#ef4444"
+
+            ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: "white"
+
+                }
+
+            }
+
+        }
+
+    }
+    
+
+    });
+
+    const predictionBarChart =
+    document.getElementById("predictionBarChart");
+
+    new Chart(predictionBarChart, {
+
+    
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "Negative",
+            "Neutral",
+            "Positive"
+
+        ],
+
+        datasets: [{
+
+            label:
+            "Prediction Probability (%)",
+
+            data: [
+
+                {{ negative_prob }},
+                {{ neutral_prob }},
+                {{ positive_prob }}
+
+            ],
+
+            backgroundColor: [
+
+                "#ef4444",
+                "#eab308",
+                "#22c55e"
+
+            ],
+
+            borderRadius: 10
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                max: 100
+
+            }
+
+        }
+
+    }
+    
+
+    });
+
+    {% endif %}
+
+    </script>
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+    
+
+</body>
+
+</html>
+l
